@@ -1,0 +1,707 @@
+/* Cartas */
+
+.cartas {
+  display: flex;
+  --ancho-carta: 72px;
+}
+
+.carta {
+  flex: none;
+  width: var(--ancho-carta);
+  aspect-ratio: var(--proporcion-carta);
+  border-radius: var(--radio-carta);
+  background: var(--color-texto);
+}
+
+/* Encimadas para que una mano larga quepa */
+.carta + .carta {
+  margin-left: calc(var(--ancho-carta) * -0.5);
+}
+
+.carta.nueva {
+  animation: repartir var(--reparto) var(--curva) both;
+}
+
+@keyframes repartir {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotateY(90deg) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Totales y etiquetas de mano */
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+.total-numero,
+.saldo,
+.saldo-mio,
+.apuesta-monto {
+  font-variant-numeric: tabular-nums;
+}
+
+.total-numero {
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-grande);
+  line-height: 1;
+}
+
+.apuesta-mano {
+  padding: 2px var(--espacio-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pastilla);
+  color: var(--color-tenue);
+  font-size: 14px;
+}
+
+.etiqueta-mano {
+  display: inline-block;
+  margin-top: var(--espacio-1);
+  padding: 2px var(--espacio-3);
+  background: var(--color-superficie-alta);
+  border-radius: var(--radio-pastilla);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Verde y rojo con texto oscuro y blanco para pasar AA */
+.etiqueta-mano.buena {
+  background: var(--color-exito);
+  color: var(--color-casi-negro);
+}
+
+.etiqueta-mano.mala {
+  background: var(--degradado-rojo);
+  color: var(--color-texto);
+}
+
+.icono-solo {
+  width: var(--toque);
+  padding: 0;
+}
+
+.en-pausa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-3);
+  padding: var(--espacio-1) var(--espacio-4);
+  background: var(--color-texto);
+  color: var(--color-fondo);
+  border-radius: var(--radio-pastilla);
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-cuerpo);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Barra de tiempo */
+
+.tiempo {
+  height: 6px;
+  margin-top: var(--espacio-3);
+  background: var(--color-borde);
+  border-radius: var(--radio-pastilla);
+  overflow: hidden;
+}
+
+.tiempo span {
+  display: block;
+  height: 100%;
+  background: var(--color-texto);
+  transform-origin: left;
+  animation: consumir linear both;
+}
+
+@keyframes consumir {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Banca y asientos */
+
+.banca {
+  display: grid;
+  justify-items: center;
+}
+
+.banca .cartas {
+  --ancho-carta: 96px;
+}
+
+.banca.vacia {
+  min-height: 120px;
+  align-content: center;
+}
+
+.asientos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--espacio-3);
+}
+
+.asiento {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+  min-width: 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-asiento);
+  border: 2px solid transparent;
+  border-radius: var(--radio-tarjeta);
+  transition: border-color var(--rapido) var(--curva);
+}
+
+.asiento.en-turno {
+  border-color: var(--color-ficha);
+}
+
+.asiento.apagado {
+  opacity: 0.55;
+}
+
+.asiento-cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.asiento-cabeza .nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saldo {
+  flex: none;
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+}
+
+.asiento-manos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+.mano {
+  padding: var(--espacio-1);
+  border-radius: var(--radio-boton);
+}
+
+.mano.en-turno {
+  outline: 2px dashed var(--color-ficha);
+  outline-offset: 2px;
+}
+
+.asiento-estado {
+  color: var(--color-tenue);
+  font-size: 14px;
+}
+
+/* Panel del anfitrión */
+
+.anfitrion {
+  display: grid;
+  gap: var(--espacio-5);
+  align-content: start;
+}
+
+.anfitrion .barra .logo {
+  width: 72px;
+  height: 72px;
+}
+
+.anfitrion-banca {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--degradado-pano);
+}
+
+.anfitrion-banca [data-region='tiempo'] {
+  grid-column: 1 / -1;
+}
+
+.anfitrion-fase .titulo-carta {
+  font-size: clamp(28px, 3vw, var(--texto-titulo));
+}
+
+.mandos {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Proyector */
+
+.proyector-mesa {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--espacio-4);
+  height: 100dvh;
+  padding: var(--espacio-5) clamp(var(--espacio-5), 3vw, 64px);
+  overflow: hidden;
+}
+
+.marca-sala {
+  margin-left: auto;
+  color: var(--color-tenue);
+  font-size: var(--texto-grande);
+  font-weight: 500;
+}
+
+/* El paño es la tarjeta protagonista: degradado verde, sin sombra */
+.pano {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--espacio-5) var(--espacio-6);
+  min-height: 0;
+  padding: var(--espacio-6);
+  background: var(--degradado-pano);
+  border-radius: var(--radio-panel);
+}
+
+.pano-banca {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+}
+
+.pano-titulo {
+  font-size: var(--texto-grande);
+  font-weight: 500;
+  color: var(--color-tenue);
+}
+
+.pano .banca .cartas {
+  --ancho-carta: clamp(96px, 9vw, 150px);
+}
+
+.pano .banca .total-numero {
+  font-size: var(--texto-titulo-chico);
+}
+
+.pano-aviso {
+  align-self: center;
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.pano-aviso .titulo-carta {
+  font-size: clamp(40px, 4.4vw, 80px);
+}
+
+.pano-reglas {
+  color: var(--color-tenue);
+}
+
+.pano .asientos {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-height: 0;
+}
+
+/* Hasta 6 asientos por fila; con pocos jugadores cada asiento crece */
+.pano .asiento {
+  width: min(340px, calc((100% - 5 * var(--espacio-3)) / 6));
+}
+
+.pano[data-asientos='pocos'] .asiento {
+  width: min(340px, calc((100% - 2 * var(--espacio-3)) / 3));
+}
+
+.pano .asiento .cartas {
+  --ancho-carta: clamp(64px, 6vw, 120px);
+}
+
+.pano .asiento-cabeza {
+  font-size: var(--texto-grande);
+}
+
+/* Con más de 6 jugadores van dos filas de cartas más chicas */
+.pano[data-asientos='muchos'] .asiento .cartas {
+  --ancho-carta: clamp(44px, 3.4vw, 64px);
+}
+
+.pano[data-asientos='muchos'] .banca .cartas {
+  --ancho-carta: clamp(80px, 7vw, 120px);
+}
+
+.pano[data-asientos='muchos'] .asiento-cabeza {
+  font-size: var(--texto-cuerpo);
+}
+
+/* Fin */
+
+.resultado {
+  align-self: start;
+  gap: var(--espacio-5);
+  max-width: 960px;
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--espacio-7);
+}
+
+.resultado .titulo {
+  font-size: clamp(40px, 5vw, 96px);
+}
+
+.podio {
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.podio li {
+  font-size: var(--texto-grande);
+}
+
+.podio .nombre {
+  flex: 1;
+}
+
+/* El primer lugar ocupa el ancho y va en verde */
+.podio li:first-child {
+  grid-column: 1 / -1;
+  min-height: 72px;
+  background: var(--degradado-verde);
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-titulo-chico);
+  text-transform: uppercase;
+}
+
+.resultado .fila {
+  width: 100%;
+}
+
+/* Lobby: ajustes de la mesa */
+
+.ajuste {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.lobby-panel .etiqueta {
+  color: var(--color-texto);
+}
+
+.lobby-panel .opcion {
+  border-color: var(--color-borde-claro);
+}
+
+/* Celular del jugador */
+
+.jugador {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
+  width: min(100% - 2 * var(--espacio-4), 520px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: var(--espacio-4) calc(var(--espacio-5) + env(safe-area-inset-bottom));
+}
+
+.jugador .barra {
+  gap: var(--espacio-3);
+}
+
+.jugador .barra .logo {
+  width: 40px;
+  height: 40px;
+}
+
+/* En celulares angostos la barra se aprieta para que la sala quepa en una línea */
+@media (max-width: 400px) {
+  .jugador .barra {
+    gap: var(--espacio-2);
+  }
+
+  .jugador .barra .logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.saldo-mio {
+  display: grid;
+  justify-items: end;
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-grande);
+  line-height: 1;
+}
+
+.saldo-mio .tenue {
+  font-family: var(--fuente-cuerpo);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.jugador-cuerpo {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.jugador .jugadores {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+
+.apuesta .titulo-carta {
+  font-size: var(--texto-titulo-chico);
+}
+
+.apuesta-monto {
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-titulo);
+  line-height: 1;
+}
+
+.fichas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-3);
+}
+
+/* Fichas redondas con el color del jugador en el canto */
+.ficha-boton {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 6px dashed var(--color-ficha);
+  background: var(--color-superficie-alta);
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-grande);
+  transition: transform var(--rapido) var(--curva);
+}
+
+.ficha-boton:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.ficha-boton:disabled {
+  background: var(--color-superficie);
+  border-color: var(--color-apagado);
+  color: var(--color-apagado);
+  cursor: not-allowed;
+}
+
+.aviso-lista {
+  padding: var(--espacio-2) var(--espacio-3);
+  background: var(--color-exito);
+  color: var(--color-casi-negro);
+  border-radius: var(--radio-boton);
+  font-weight: 500;
+}
+
+.banca-chica {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+}
+
+.banca-chica .etiqueta strong {
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+}
+
+.banca-chica .cartas {
+  --ancho-carta: 64px;
+}
+
+.mis-manos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+  background: var(--degradado-pano);
+  border-radius: var(--radio-panel);
+}
+
+.mis-manos .cartas {
+  --ancho-carta: clamp(72px, 26vw, 120px);
+}
+
+/* Con varias manos las cartas se achican para que quepan sin desplazarse */
+.mis-manos[style*='--manos: 2'] .cartas,
+.mis-manos[style*='--manos: 3'] .cartas,
+.mis-manos[style*='--manos: 4'] .cartas {
+  --ancho-carta: clamp(52px, 16vw, 80px);
+}
+
+.mis-manos .total-numero {
+  font-size: var(--texto-titulo-chico);
+}
+
+.botones-juego {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-3);
+}
+
+.botones-juego .grande {
+  min-height: 64px;
+}
+
+.tu-turno {
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: var(--texto-titulo-chico);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-align: center;
+}
+
+.espera {
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  color: var(--color-tenue);
+  font-size: var(--texto-grande);
+  text-align: center;
+}
+
+.aviso-final {
+  justify-items: center;
+  text-align: center;
+}
+
+.aviso-final.buena {
+  background: var(--degradado-verde);
+}
+
+.aviso-final.mala {
+  background: var(--degradado-rojo);
+}
+
+/* Pantallas angostas */
+
+@media (max-width: 900px) {
+  .proyectar,
+  .lobby,
+  .lobby-codigo,
+  .pano {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pano .asientos {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .proyector-mesa {
+    height: auto;
+  }
+}
+
+/* Proyectores de 720 px */
+
+@media (max-height: 800px) {
+  .pano {
+    padding: var(--espacio-5);
+    gap: var(--espacio-3) var(--espacio-5);
+  }
+
+  .pano .banca .cartas {
+    --ancho-carta: clamp(72px, 7vw, 110px);
+  }
+
+  .pano .asiento .cartas {
+    --ancho-carta: clamp(48px, 4vw, 70px);
+  }
+
+  .pano[data-asientos='muchos'] .asiento .cartas {
+    --ancho-carta: 40px;
+  }
+}
+
+/* Celulares bajos */
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .jugador {
+    gap: var(--espacio-3);
+    padding-block: var(--espacio-3) calc(var(--espacio-3) + env(safe-area-inset-bottom));
+  }
+
+  .banca-chica {
+    gap: var(--espacio-1);
+  }
+
+  .banca-chica .cartas {
+    --ancho-carta: 48px;
+  }
+
+  .mis-manos {
+    padding: var(--espacio-3);
+  }
+
+  .mis-manos .cartas {
+    --ancho-carta: clamp(64px, 20vw, 96px);
+  }
+
+  .botones-juego {
+    gap: var(--espacio-2);
+  }
+
+  .botones-juego .grande {
+    min-height: 52px;
+  }
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .carta.nueva {
+    animation: aparecer var(--rapido) linear both;
+  }
+
+  .tiempo span {
+    animation: none;
+  }
+
+  .primario,
+  .secundario,
+  .fantasma,
+  .opcion,
+  .ficha-boton,
+  .asiento,
+  .avisos {
+    transition: none;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
