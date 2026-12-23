@@ -30,7 +30,7 @@ function ajustes(config) {
 
     return `
       <div class="ajuste">
-        <p class="etiqueta">${titulo}</p>
+        <h2 class="subtitulo">${titulo}</h2>
         <div class="grupo" role="group" aria-label="${titulo}">${botones.join('')}</div>
       </div>
     `;
@@ -56,7 +56,7 @@ export function listaJugadores(estado) {
 function lobby(raiz, ctx) {
   const { estado } = ctx;
   const faltan = MIN_JUGADORES - estado.jugadores.length;
-  const texto = faltan > 0 ? 'Esperando jugadores' : 'Iniciar partida';
+  const texto = faltan > 0 ? 'Falta 1 jugador' : 'Iniciar partida';
 
   esqueleto(raiz, 'monitor-lobby', `
     <main class="monitor lobby">
@@ -87,7 +87,7 @@ function lobby(raiz, ctx) {
   pintar(region(raiz, 'titulo-jugadores'), `Jugadores (${estado.jugadores.length}/${MAX_JUGADORES})`);
   pintar(region(raiz, 'jugadores'), listaJugadores(estado));
   pintar(region(raiz, 'ajustes'), ajustes(estado.config));
-  pintar(region(raiz, 'iniciar'), `<button class="fantasma grande" data-accion="abrirProyector" title="Abrir el proyector en otra ventana">${icono('proyector')}Proyector</button><button class="primario grande" data-accion="iniciar" ${faltan > 0 ? 'disabled' : ''}>${texto}</button>`);
+  pintar(region(raiz, 'iniciar'), `<button class="fantasma grande proyector" data-accion="abrirProyector" title="Abrir el proyector en otra ventana">${icono('proyector')}Proyector</button><button class="primario grande" data-accion="iniciar" ${faltan > 0 ? 'disabled' : ''}>${texto}</button>`);
 }
 
 // Proyector mientras se unen los jugadores
@@ -112,7 +112,7 @@ function proyectar(raiz, ctx) {
   `);
 
   pintar(region(raiz, 'qr'), ctx.qr);
-  pintar(region(raiz, 'jugadores'), estado.jugadores.length > 0 ? listaJugadores(estado) : '');
+  pintar(region(raiz, 'jugadores'), listaJugadores(estado));
 }
 
 export function montarMonitor(raiz, ctx) {

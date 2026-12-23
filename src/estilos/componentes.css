@@ -140,6 +140,11 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* El título cabe en una línea en la columna de 480 px y en el celular */
+.inicio .titulo {
+  font-size: min(var(--texto-display), 13vw, 76px);
+}
+
 .inicio .logo {
   width: 72px;
   height: 72px;
@@ -184,6 +189,10 @@ input {
   /* Se ve como la clave de la pantalla aunque se escriba en minúsculas */
   text-transform: uppercase;
   letter-spacing: 0.12em;
+}
+
+input::placeholder {
+  color: var(--color-apagado);
 }
 
 /* Separa unirse de crear: son dos caminos distintos */
@@ -232,7 +241,6 @@ input {
   height: 40px;
 }
 
-
 .monitor {
   width: min(100% - 2 * var(--espacio-5), var(--ancho-max));
   min-height: 100dvh;
@@ -278,12 +286,6 @@ input {
 .lobby .barra .logo {
   width: 72px;
   height: 72px;
-}
-
-/* La lista crece por dentro para que los botones queden siempre a la vista */
-.lobby-panel [data-region='jugadores'] {
-  max-height: clamp(104px, 100dvh - 600px, 40dvh);
-  overflow-y: auto;
 }
 
 .qr svg {
@@ -396,7 +398,6 @@ input {
 }
 
 /* Monitor durante la partida */
-
 
 .tarjeta {
   display: grid;

@@ -40,7 +40,7 @@ function mesa(raiz, ctx) {
 
   raiz.querySelector('.pano').dataset.asientos = cuantos > 6 ? 'muchos' : cuantos > 3 ? 'medio' : 'pocos';
 
-  pintar(region(raiz, 'sala'), `${rondaTexto(estado)} · Sala ${esc(estado.codigo)}`);
+  pintar(region(raiz, 'sala'), `Sala ${esc(estado.codigo)} · ${rondaTexto(estado)}`);
   pintar(region(raiz, 'banca'), banca(estado));
   pintar(region(raiz, 'aviso'), `${aviso(estado)}${pausa}`);
   pintar(region(raiz, 'tiempo'), barraTiempo(estado, ctx.ahora));
